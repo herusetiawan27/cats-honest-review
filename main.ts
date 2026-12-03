@@ -29,6 +29,9 @@ function validate(text: string): void {
   if (text.trim().length === 0) {
     throw new Error("entry must not be only whitespace");
   }
+  if (text !== text.trim()) {
+    throw new Error("entry must not have leading or trailing whitespace");
+  }
   if (text.includes("\n") || text.includes("\r")) {
     throw new Error("entry must be a single line");
   }
@@ -51,7 +54,10 @@ function main(): void {
     throw new Error("round-trip mismatch writing entry.txt");
   }
   validate(back);
-  console.log(`wrote ${[...ENTRY].length} characters to ${outPath}`);
+  const bytes = Buffer.byteLength(ENTRY, "utf8");
+  console.log(
+    `wrote ${[...ENTRY].length} characters (${bytes} bytes) to ${outPath}`,
+  );
 }
 
 main();
